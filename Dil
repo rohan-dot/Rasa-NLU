@@ -1,2 +1,16 @@
-awk 'index($0,"### 143_targets")==1{b="";f=1;next} /^### /{f=0} f{b=b $0 "\n"} END{printf "%s", b}' CAMPAIGN.md | sed -n '/^Verification:/,/^Agent summary:/p' | tail -22
-awk 'index($0,"### 145_directed")==1{b="";f=1;next} /^### /{f=0} f{b=b $0 "\n"} END{printf "%s", b}' CAMPAIGN.md | sed -n '/^Agent summary:/,$p' | head -15
+unzip -o discver-tasks-docsfix.zip
+grep -l "## Generated references" tasks_handoff/*.md | wc -l
+
+
+python3 - <<'EOF'
+import json
+p = "runs/20261201-124416/state.json"
+s = json.load(open(p))
+for t in ("143_targets_reach_dictionary.md", "145_directed_inputs.md"):
+    s["done"].pop(t, None)
+json.dump(s, open(p, "w"), indent=1)
+print("next up:", [t for t in s["tasks"] if t not in s["done"]][:4])
+EOF
+
+
+sbatch campaign_job.sh
