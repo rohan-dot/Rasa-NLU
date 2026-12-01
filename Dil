@@ -1,2 +1,1 @@
-cd /exp/FY26/AIxCC/ro31337/campaign_work
-for f in redo/*.md; do t=$(awk '/^## Acceptance/{a=1} a' "$f" | grep -oE "tests/test_[a-z0-9_]+\.py" | head -1); [ -f "discver/$t" ] && echo "have     $(basename $f)" || echo "MISSING  $(basename $f)"; done
+
