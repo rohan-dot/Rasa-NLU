@@ -1,1 +1,5 @@
-grep -o "LLM error: .\{0,140\}" CAMPAIGN.md | sort | uniq -c | sort -rn | head -5
+ls tasks_handoff | grep -cE "^(148|164|165|166)_"
+
+cp discver-handoff.zip discver-handoff-before-followup.zip
+
+
