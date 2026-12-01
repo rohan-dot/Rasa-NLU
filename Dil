@@ -1,3 +1,1 @@
-cd /exp/FY26/aim/ro31337/AIA
-sbatch --nodelist=g52lambda02 lora_review_agents/run_all_slurm.sh --limit 5
-sbatch --nodelist=g52lambda02 lora_review_agents/run_all_slurm.sh
+grep -o "LLM error: .\{0,140\}" CAMPAIGN.md | sort | uniq -c | sort -rn | head -5
