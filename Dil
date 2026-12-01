@@ -1,1 +1,2 @@
-
+awk 'index($0,"### 143_targets")==1{b="";f=1;next} /^### /{f=0} f{b=b $0 "\n"} END{printf "%s", b}' CAMPAIGN.md | sed -n '/^Verification:/,/^Agent summary:/p' | tail -22
+awk 'index($0,"### 145_directed")==1{b="";f=1;next} /^### /{f=0} f{b=b $0 "\n"} END{printf "%s", b}' CAMPAIGN.md | sed -n '/^Agent summary:/,$p' | head -15
