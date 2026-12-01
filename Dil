@@ -1,16 +1,1 @@
-cp discver-handoff.zip discver-handoff-before-followup.zip
-
-
-export LITELLM_BASE_URL=https://llai-proxy.llan.ll.mit.edu/v1
-export LITELLM_API_KEY=<your key>
-export AGENT_MODEL=claude-opus-5-5
-export AGENT_TLS_VERIFY=false
-export AGENT_REASONING_EFFORT=high
-
-
-sbatch campaign_job.sh --tasks tasks_handoff --only 102,141,142,143,144,145,146,147,148,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,170,172,180,181,182,183,190
-
-squeue -u $USER
-
-
-tail -f runs/slurm-<number>.out
+python3 campaign.py --work . --status | awk 'NR>1 {n[$2]++} END {for (k in n) print k, n[k]}'
