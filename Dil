@@ -1,5 +1,1 @@
-cd CAITT/ro31337
-git clone <internal-github-url>/TransitionPackage_AgenticRoutePlanning.git
-cd TransitionPackage_AgenticRoutePlanning
-git tag -a 20261202_release -m "Transition package release after internal testing"
-git push --tags
+git archive --format=tar.gz --output ../20261202_TransitionPackage_AgenticRoutePlanning_main.tgz --prefix TransitionPackage_AgenticRoutePlanning/ HEAD
