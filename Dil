@@ -1,5 +1,4 @@
-cd ..
-git clone <internal-github-url>/TransitionPackage_AgenticRoutePlanning.git clean_clone
-cd clean_clone
-git archive --format=tar.gz --output ../20261202_TransitionPackage_AgenticRoutePlanning_main.tgz --prefix TransitionPackage_AgenticRoutePlanning/ HEAD
-ls -l ..                   # the .tgz should be there
+cd /exp/FY26/aim/ro31337/AIA
+unzip -o lora_review_agents.zip
+bash lora_review_agents/run_labels.sh --limit 5     # test on 5 questions per condition
+bash lora_review_agents/run_labels.sh               # everything
