@@ -1,4 +1,1 @@
-cd /exp/FY26/aim/ro31337/AIA
-unzip -o lora_review_agents.zip
-bash lora_review_agents/run_labels.sh --limit 5     # test on 5 questions per condition
-bash lora_review_agents/run_labels.sh               # everything
+bash lora_review_agents/run_labels.sh --export-only
