@@ -1,6 +1,5 @@
-git clone <internal-github-url>/TransitionPackage_AgenticRoutePlanning.git
-cd TransitionPackage_AgenticRoutePlanning
-ls -l data/fcg/            # confirm the CSV has a real size, not 0
-
-git tag -a 20261202_release -m "Transition package release after internal testing"
-git push --tags
+cd ..
+git clone <internal-github-url>/TransitionPackage_AgenticRoutePlanning.git clean_clone
+cd clean_clone
+git archive --format=tar.gz --output ../20261202_TransitionPackage_AgenticRoutePlanning_main.tgz --prefix TransitionPackage_AgenticRoutePlanning/ HEAD
+ls -l ..                   # the .tgz should be there
