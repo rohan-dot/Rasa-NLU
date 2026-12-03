@@ -1,1 +1,6 @@
+git clone <internal-github-url>/TransitionPackage_AgenticRoutePlanning.git
+cd TransitionPackage_AgenticRoutePlanning
+ls -l data/fcg/            # confirm the CSV has a real size, not 0
 
+git tag -a 20261202_release -m "Transition package release after internal testing"
+git push --tags
