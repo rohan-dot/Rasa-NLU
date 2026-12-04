@@ -1,1 +1,54 @@
-bash lora_review_agents/run_labels.sh --export-only
+Subject: Agentic RAG evaluation: record files and which run is which
+
+Hi,
+
+The per-answer records for the evaluation are in /exp/FY26/aim/ro31337/AIA/rag_all/. There are eight CSV files, one per retrieval condition and answering model, plus a summary table.
+
+WHICH FILE IS WHICH
+
+judge_records_closed_base.csv - Base Mistral-7B, no retrieval (closed-book)
+judge_records_closed_lora.csv - LoRA fine-tuned Mistral-7B (r=16), no retrieval
+judge_records_plain_base.csv - Base model, plain RAG: one BM25 search with the question as written, top 5 passages
+judge_records_plain_lora.csv - LoRA model, plain RAG
+judge_records_agentic_base.csv - Base model, agentic RAG: GPT-5.6 searches, rewrites the query and selects up to 5 passages
+judge_records_agentic_lora.csv - LoRA model, agentic RAG
+judge_records_improved_base.csv - Base model, improved agentic RAG (agentic plus slot filling, draft-guided search, answer check with one retry)
+judge_records_improved_lora.csv - LoRA model, improved agentic RAG
+judge_labels.md - label counts per condition and model
+
+The .jsonl files with the same names hold the same records in raw form and can be ignored.
+
+COLUMNS IN EACH CSV
+
+question, reference_answer, source_text, retrieved_chunk, model_answer, evaluation, plus id, condition, model and judge_reply (the judge's full response).
+
+- source_text is the passage column of quanta/qa_combined_output_deduped_test.csv.
+- retrieved_chunk is the exact text that model was given for that question.
+- evaluation is one of the five labels from your judge prompt, assigned by GPT-5.6.
+- For ROUGE, compare model_answer with reference_answer.
+
+The questions are a seeded random sample of 1,000 from the 16,160 in the test file, the same 1,000 in every condition.
+
+THINGS TO KNOW BEFORE USING THEM
+
+1. Improved agentic RAG has only 5 questions per model. That run did not complete on the full sample, so those two files are a smoke test, not a result.
+
+2. The closed-book files have no retrieved chunk. The rubric labelled every closed-book answer either "Failure due to chunk" or "Invalid or unanswerable question", with zero successes, so the labels in those two files do not measure closed-book answer quality. The answers themselves are still usable for ROUGE.
+
+3. The judge marked 39 to 51 percent of questions "Invalid or unanswerable", and the share changes by condition even though the questions are the same. That suggests the label is being applied inconsistently and is worth a manual spot check.
+
+4. Six records could not be matched to a source passage; their source_text cell says so.
+
+5. QuanTA is not in these files. Only its saved closed-book answers exist (the Mistral-7B QuanTA weights were not kept), so it could not be run with retrieval.
+
+HEADLINE FROM THE LABELS (n = 1,000 per row)
+
+Plain RAG, base: 12.9% Success, 21.2% Failure due to chunk
+Plain RAG, LoRA: 13.4% Success, 21.3% Failure due to chunk
+Agentic RAG, base: 22.4% Success, 10.2% Failure due to chunk
+Agentic RAG, LoRA: 20.5% Success, 10.3% Failure due to chunk
+
+Agentic retrieval roughly halves the chunk failures and raises the success share for both models. These are raw label shares; I have not yet run significance tests on them.
+
+Best,
+Jo
